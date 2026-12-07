@@ -1,0 +1,754 @@
+{
+  "dataset_path": "data/train_FD003.txt",
+  "dataset_name": "NASA C-MAPSS FD003 (100 engines, 24,720 operational cycles)",
+  "total_rows": 24720,
+  "total_engines": 100,
+  "usable_group_count": 6,
+  "total_target_groups": 9,
+  "needs_synthetic_fallback": false,
+  "constant_columns_excluded": [
+    {
+      "column": "sensor_5",
+      "group": "pressure_ratio",
+      "value": 14.62
+    }
+  ],
+  "parameter_groups": {
+    "operating_cycles": {
+      "group_id": "operating_cycles",
+      "label": "Engine operating cycles",
+      "why_it_matters": "Tracks cumulative thermal and low-cycle mechanical fatigue accumulated over service life.",
+      "unit": "cycles",
+      "status": "AVAILABLE",
+      "available": true,
+      "note": "Available in this dataset",
+      "primary_column": "cycle",
+      "supporting_columns": [],
+      "all_columns": [
+        "cycle"
+      ],
+      "in_quick_target": true
+    },
+    "egt": {
+      "group_id": "egt",
+      "label": "Engine temperature / EGT",
+      "why_it_matters": "Measures exhaust gas thermal stress (T50) and compressor stage heating (T24, T30) as efficiency degrades.",
+      "unit": "\u00b0R",
+      "status": "AVAILABLE",
+      "available": true,
+      "note": "Available in this dataset",
+      "primary_column": "sensor_4",
+      "supporting_columns": [
+        "sensor_3",
+        "sensor_2"
+      ],
+      "all_columns": [
+        "sensor_4",
+        "sensor_3",
+        "sensor_2"
+      ],
+      "in_quick_target": true
+    },
+    "core_speed_n2": {
+      "group_id": "core_speed_n2",
+      "label": "Core speed (N2)",
+      "why_it_matters": "High-pressure core spool speed (Nc/NRc) rises or shifts to compensate for compressor/turbine losses.",
+      "unit": "rpm",
+      "status": "AVAILABLE",
+      "available": true,
+      "note": "Available in this dataset",
+      "primary_column": "sensor_9",
+      "supporting_columns": [
+        "sensor_14"
+      ],
+      "all_columns": [
+        "sensor_9",
+        "sensor_14"
+      ],
+      "in_quick_target": true
+    },
+    "fan_speed_n1": {
+      "group_id": "fan_speed_n1",
+      "label": "Fan speed (N1)",
+      "why_it_matters": "Low-pressure fan rotational speed (Nf/NRf) reflects thrust demand and fan-stage aerodynamic health.",
+      "unit": "rpm",
+      "status": "AVAILABLE",
+      "available": true,
+      "note": "Available in this dataset",
+      "primary_column": "sensor_8",
+      "supporting_columns": [
+        "sensor_13"
+      ],
+      "all_columns": [
+        "sensor_8",
+        "sensor_13"
+      ],
+      "in_quick_target": true
+    },
+    "pressure_ratio": {
+      "group_id": "pressure_ratio",
+      "label": "Pressure ratio & internal pressures",
+      "why_it_matters": "Captures compressor pressure rise (epr, P30, P15) and HPC static pressure (Ps30) sensitive to stall-margin erosion.",
+      "unit": "ratio / psia",
+      "status": "AVAILABLE",
+      "available": true,
+      "note": "Available in this dataset",
+      "primary_column": "sensor_10",
+      "supporting_columns": [
+        "sensor_11",
+        "sensor_7",
+        "sensor_6"
+      ],
+      "all_columns": [
+        "sensor_10",
+        "sensor_11",
+        "sensor_7",
+        "sensor_6"
+      ],
+      "in_quick_target": false
+    },
+    "fuel_flow": {
+      "group_id": "fuel_flow",
+      "label": "Fuel flow",
+      "why_it_matters": "Fuel-flow-to-Ps30 ratio (phi) detects combustor efficiency shifts and extra fuel burn needed to sustain thrust.",
+      "unit": "pps/psi",
+      "status": "AVAILABLE",
+      "available": true,
+      "note": "Available in this dataset",
+      "primary_column": "sensor_12",
+      "supporting_columns": [],
+      "all_columns": [
+        "sensor_12"
+      ],
+      "in_quick_target": false
+    },
+    "vibration": {
+      "group_id": "vibration",
+      "label": "Vibration",
+      "why_it_matters": "Direct accelerometer measurement of mechanical rotor imbalance, blade rub, and bearing wear.",
+      "unit": "mm/s",
+      "status": "MISSING",
+      "available": false,
+      "note": "Not available in this dataset",
+      "primary_column": null,
+      "supporting_columns": [],
+      "all_columns": [],
+      "in_quick_target": true,
+      "quick_substitute": {
+        "column": "sensor_11",
+        "short_name": "HPC Static Press (Ps30)",
+        "reason": "'Vibration' is not recorded in this dataset. Automatically substituted with 'sensor_11' (Static pressure at HPC outlet (Ps30)), which has the strongest RUL correlation (r = -0.8045) among available channels and tracks internal HPC blade-clearance/stall-margin deterioration."
+      }
+    },
+    "oil_temperature": {
+      "group_id": "oil_temperature",
+      "label": "Oil temperature",
+      "why_it_matters": "Indicates bearing friction heat rejection and lubrication thermal breakdown.",
+      "unit": "\u00b0C",
+      "status": "MISSING",
+      "available": false,
+      "note": "Not available in this dataset",
+      "primary_column": null,
+      "supporting_columns": [],
+      "all_columns": [],
+      "in_quick_target": false
+    },
+    "oil_pressure": {
+      "group_id": "oil_pressure",
+      "label": "Oil pressure",
+      "why_it_matters": "Monitors lubrication pump output, filter clogging, and main-bearing oil seal integrity.",
+      "unit": "psi",
+      "status": "MISSING",
+      "available": false,
+      "note": "Not available in this dataset",
+      "primary_column": null,
+      "supporting_columns": [],
+      "all_columns": [],
+      "in_quick_target": false
+    }
+  },
+  "quick_mode": {
+    "feature_columns": [
+      "cycle",
+      "sensor_4",
+      "sensor_8",
+      "sensor_9",
+      "sensor_11"
+    ],
+    "slots": [
+      {
+        "slot_id": "operating_cycles",
+        "target_name": "Engine operating cycles",
+        "mapped_column": "cycle",
+        "status": "AVAILABLE",
+        "substituted": false,
+        "reason": "Direct documented match (cycle)."
+      },
+      {
+        "slot_id": "egt",
+        "target_name": "Engine temperature / EGT",
+        "mapped_column": "sensor_4",
+        "status": "AVAILABLE",
+        "substituted": false,
+        "reason": "Direct documented match (Total temperature at LPT outlet (T50) - Exhaust Gas Temp)."
+      },
+      {
+        "slot_id": "fan_speed_n1",
+        "target_name": "Fan speed (N1)",
+        "mapped_column": "sensor_8",
+        "status": "AVAILABLE",
+        "substituted": false,
+        "reason": "Direct documented match (Physical fan speed (Nf))."
+      },
+      {
+        "slot_id": "core_speed_n2",
+        "target_name": "Core speed (N2)",
+        "mapped_column": "sensor_9",
+        "status": "AVAILABLE",
+        "substituted": false,
+        "reason": "Direct documented match (Physical core speed (Nc))."
+      },
+      {
+        "slot_id": "vibration",
+        "target_name": "Vibration",
+        "mapped_column": "sensor_11",
+        "status": "SUBSTITUTED",
+        "substituted": true,
+        "reason": "'Vibration' is not recorded in this dataset. Automatically substituted with 'sensor_11' (Static pressure at HPC outlet (Ps30)), which has the strongest RUL correlation (r = -0.8045) among available channels and tracks internal HPC blade-clearance/stall-margin deterioration."
+      }
+    ],
+    "substitutions": [
+      {
+        "missing_group": "vibration",
+        "missing_label": "Vibration",
+        "substitute_column": "sensor_11",
+        "substitute_name": "Static pressure at HPC outlet (Ps30)",
+        "corr_with_rul": -0.8045,
+        "reason": "'Vibration' is not recorded in this dataset. Automatically substituted with 'sensor_11' (Static pressure at HPC outlet (Ps30)), which has the strongest RUL correlation (r = -0.8045) among available channels and tracks internal HPC blade-clearance/stall-margin deterioration."
+      }
+    ],
+    "fields": [
+      {
+        "key": "cycle",
+        "label": "Engine Operating Cycles",
+        "short_name": "Operating Cycles",
+        "cmapss_description": "cycle",
+        "unit": "cycles",
+        "why_it_matters": "Total flight cycles run so far; captures cumulative low-cycle rotor fatigue.",
+        "aliases": [
+          "cycle",
+          "cycles",
+          "operating_cycles",
+          "engine_cycles"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "quick",
+        "min": 1.0,
+        "max": 525.0,
+        "mean": 139.0771,
+        "p05": 13.0,
+        "p95": 333.05,
+        "corr_with_rul": -0.5298
+      },
+      {
+        "key": "sensor_4",
+        "label": "Exhaust Gas Temp / EGT (T50)",
+        "short_name": "EGT (T50)",
+        "cmapss_description": "Total temperature at LPT outlet (T50) - Exhaust Gas Temp",
+        "unit": "\u00b0R",
+        "why_it_matters": "LPT outlet gas temperature; rises sharply under turbine thermal distress and blade erosion.",
+        "aliases": [
+          "sensor_4",
+          "t50",
+          "egt",
+          "exhaust_temperature"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "quick",
+        "min": 1377.06,
+        "max": 1441.16,
+        "mean": 1404.4712,
+        "p05": 1390.9695,
+        "p95": 1423.28,
+        "corr_with_rul": -0.7701
+      },
+      {
+        "key": "sensor_8",
+        "label": "Physical Fan Speed N1 (Nf)",
+        "short_name": "Fan Speed N1 (Nf)",
+        "cmapss_description": "Physical fan speed (Nf)",
+        "unit": "rpm",
+        "why_it_matters": "Low-pressure fan rotational speed tracking thrust regime and fan blade condition.",
+        "aliases": [
+          "sensor_8",
+          "nf",
+          "n1",
+          "fan_speed"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "quick",
+        "min": 2386.9,
+        "max": 2388.6,
+        "mean": 2388.0716,
+        "p05": 2387.91,
+        "p95": 2388.32,
+        "corr_with_rul": -0.6341
+      },
+      {
+        "key": "sensor_9",
+        "label": "Physical Core Speed N2 (Nc)",
+        "short_name": "Core Speed N2 (Nc)",
+        "cmapss_description": "Physical core speed (Nc)",
+        "unit": "rpm",
+        "why_it_matters": "High-pressure core shaft speed; governor shifts speed to offset compressor loss.",
+        "aliases": [
+          "sensor_9",
+          "nc",
+          "n2",
+          "core_speed"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "quick",
+        "min": 9017.98,
+        "max": 9234.35,
+        "mean": 9064.1108,
+        "p05": 9041.27,
+        "p95": 9105.8605,
+        "corr_with_rul": -0.6438
+      },
+      {
+        "key": "sensor_11",
+        "label": "HPC Static Pressure (Ps30)",
+        "short_name": "HPC Static Press (Ps30)",
+        "cmapss_description": "Static pressure at HPC outlet (Ps30)",
+        "unit": "psia",
+        "why_it_matters": "Static pressure at HPC exit; strongest C-MAPSS indicator of blade clearance wear and stall margin.",
+        "aliases": [
+          "sensor_11",
+          "ps30",
+          "static_pressure"
+        ],
+        "available": true,
+        "status": "SUBSTITUTED",
+        "substituted_for": "Vibration",
+        "substitution_reason": "'Vibration' is not recorded in this dataset. Automatically substituted with 'sensor_11' (Static pressure at HPC outlet (Ps30)), which has the strongest RUL correlation (r = -0.8045) among available channels and tracks internal HPC blade-clearance/stall-margin deterioration.",
+        "mode_role": "quick",
+        "min": 46.69,
+        "max": 48.44,
+        "mean": 47.4157,
+        "p05": 47.01,
+        "p95": 48.0,
+        "corr_with_rul": -0.8045
+      }
+    ]
+  },
+  "full_mode": {
+    "feature_columns": [
+      "cycle",
+      "sensor_4",
+      "sensor_3",
+      "sensor_2",
+      "sensor_9",
+      "sensor_14",
+      "sensor_8",
+      "sensor_13",
+      "sensor_10",
+      "sensor_11",
+      "sensor_7",
+      "sensor_6",
+      "sensor_12"
+    ],
+    "missing_groups": [
+      "vibration",
+      "oil_temperature",
+      "oil_pressure"
+    ],
+    "fields": [
+      {
+        "key": "cycle",
+        "label": "Engine Operating Cycles",
+        "short_name": "Operating Cycles",
+        "cmapss_description": "cycle",
+        "unit": "cycles",
+        "why_it_matters": "Total flight cycles run so far; captures cumulative low-cycle rotor fatigue.",
+        "aliases": [
+          "cycle",
+          "cycles",
+          "operating_cycles",
+          "engine_cycles"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "full",
+        "min": 1.0,
+        "max": 525.0,
+        "mean": 139.0771,
+        "p05": 13.0,
+        "p95": 333.05,
+        "corr_with_rul": -0.5298
+      },
+      {
+        "key": "sensor_4",
+        "label": "Exhaust Gas Temp / EGT (T50)",
+        "short_name": "EGT (T50)",
+        "cmapss_description": "Total temperature at LPT outlet (T50) - Exhaust Gas Temp",
+        "unit": "\u00b0R",
+        "why_it_matters": "LPT outlet gas temperature; rises sharply under turbine thermal distress and blade erosion.",
+        "aliases": [
+          "sensor_4",
+          "t50",
+          "egt",
+          "exhaust_temperature"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "full",
+        "min": 1377.06,
+        "max": 1441.16,
+        "mean": 1404.4712,
+        "p05": 1390.9695,
+        "p95": 1423.28,
+        "corr_with_rul": -0.7701
+      },
+      {
+        "key": "sensor_3",
+        "label": "HPC Outlet Temp (T30)",
+        "short_name": "HPC Temp (T30)",
+        "cmapss_description": "Total temperature at HPC outlet (T30)",
+        "unit": "\u00b0R",
+        "why_it_matters": "High-pressure compressor exit temperature; rises when compression efficiency drops.",
+        "aliases": [
+          "sensor_3",
+          "t30",
+          "hpc_temp"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "full",
+        "min": 1564.3,
+        "max": 1615.39,
+        "mean": 1588.0792,
+        "p05": 1577.8195,
+        "p95": 1600.2405,
+        "corr_with_rul": -0.6964
+      },
+      {
+        "key": "sensor_2",
+        "label": "LPC Outlet Temp (T24)",
+        "short_name": "LPC Temp (T24)",
+        "cmapss_description": "Total temperature at LPC outlet (T24)",
+        "unit": "\u00b0R",
+        "why_it_matters": "Low-pressure compressor discharge temperature; detects booster stage heating.",
+        "aliases": [
+          "sensor_2",
+          "t24",
+          "lpc_temp"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "full",
+        "min": 640.84,
+        "max": 645.11,
+        "mean": 642.4579,
+        "p05": 641.69,
+        "p95": 643.41,
+        "corr_with_rul": -0.6817
+      },
+      {
+        "key": "sensor_9",
+        "label": "Physical Core Speed N2 (Nc)",
+        "short_name": "Core Speed N2 (Nc)",
+        "cmapss_description": "Physical core speed (Nc)",
+        "unit": "rpm",
+        "why_it_matters": "High-pressure core shaft speed; governor shifts speed to offset compressor loss.",
+        "aliases": [
+          "sensor_9",
+          "nc",
+          "n2",
+          "core_speed"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "full",
+        "min": 9017.98,
+        "max": 9234.35,
+        "mean": 9064.1108,
+        "p05": 9041.27,
+        "p95": 9105.8605,
+        "corr_with_rul": -0.6438
+      },
+      {
+        "key": "sensor_14",
+        "label": "Corrected Core Speed (NRc)",
+        "short_name": "Corrected N2 (NRc)",
+        "cmapss_description": "Corrected core speed (NRc)",
+        "unit": "rpm",
+        "why_it_matters": "Inlet-temperature-corrected core speed isolating aeromechanical wear from ambient shifts.",
+        "aliases": [
+          "sensor_14",
+          "nrc",
+          "corrected_core_speed"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "full",
+        "min": 8099.68,
+        "max": 8290.55,
+        "mean": 8144.2029,
+        "p05": 8123.8795,
+        "p95": 8177.97,
+        "corr_with_rul": -0.5636
+      },
+      {
+        "key": "sensor_8",
+        "label": "Physical Fan Speed N1 (Nf)",
+        "short_name": "Fan Speed N1 (Nf)",
+        "cmapss_description": "Physical fan speed (Nf)",
+        "unit": "rpm",
+        "why_it_matters": "Low-pressure fan rotational speed tracking thrust regime and fan blade condition.",
+        "aliases": [
+          "sensor_8",
+          "nf",
+          "n1",
+          "fan_speed"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "full",
+        "min": 2386.9,
+        "max": 2388.6,
+        "mean": 2388.0716,
+        "p05": 2387.91,
+        "p95": 2388.32,
+        "corr_with_rul": -0.6341
+      },
+      {
+        "key": "sensor_13",
+        "label": "Corrected Fan Speed (NRf)",
+        "short_name": "Corrected N1 (NRf)",
+        "cmapss_description": "Corrected fan speed (NRf)",
+        "unit": "rpm",
+        "why_it_matters": "Inlet-normalized fan rotational speed sensitive to fan degradation.",
+        "aliases": [
+          "sensor_13",
+          "nrf",
+          "corrected_fan_speed"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "full",
+        "min": 2386.93,
+        "max": 2388.61,
+        "mean": 2388.0716,
+        "p05": 2387.91,
+        "p95": 2388.32,
+        "corr_with_rul": -0.6346
+      },
+      {
+        "key": "sensor_10",
+        "label": "Engine Pressure Ratio (epr / P50/P2)",
+        "short_name": "Pressure Ratio (epr)",
+        "cmapss_description": "Engine pressure ratio (P50/P2)",
+        "unit": "ratio",
+        "why_it_matters": "Overall engine pressure ratio reflecting net turbine/compressor work balance.",
+        "aliases": [
+          "sensor_10",
+          "epr",
+          "pressure_ratio"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "full",
+        "min": 1.29,
+        "max": 1.32,
+        "mean": 1.3012,
+        "p05": 1.3,
+        "p95": 1.31,
+        "corr_with_rul": -0.4948
+      },
+      {
+        "key": "sensor_11",
+        "label": "HPC Static Pressure (Ps30)",
+        "short_name": "HPC Static Press (Ps30)",
+        "cmapss_description": "Static pressure at HPC outlet (Ps30)",
+        "unit": "psia",
+        "why_it_matters": "Static pressure at HPC exit; strongest C-MAPSS indicator of blade clearance wear and stall margin.",
+        "aliases": [
+          "sensor_11",
+          "ps30",
+          "static_pressure"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "full",
+        "min": 46.69,
+        "max": 48.44,
+        "mean": 47.4157,
+        "p05": 47.01,
+        "p95": 48.0,
+        "corr_with_rul": -0.8045
+      },
+      {
+        "key": "sensor_7",
+        "label": "HPC Outlet Total Pressure (P30)",
+        "short_name": "HPC Total Press (P30)",
+        "cmapss_description": "Total pressure at HPC outlet (P30)",
+        "unit": "psia",
+        "why_it_matters": "High-pressure compressor delivery total pressure; drops with internal flow restriction.",
+        "aliases": [
+          "sensor_7",
+          "p30",
+          "hpc_pressure"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "full",
+        "min": 549.61,
+        "max": 570.49,
+        "mean": 555.1438,
+        "p05": 551.64,
+        "p95": 563.16,
+        "corr_with_rul": -0.3567
+      },
+      {
+        "key": "sensor_6",
+        "label": "Bypass Duct Pressure (P15)",
+        "short_name": "Bypass Press (P15)",
+        "cmapss_description": "Total pressure in bypass duct (P15)",
+        "unit": "psia",
+        "why_it_matters": "Fan bypass-duct total pressure tracking fan compression health.",
+        "aliases": [
+          "sensor_6",
+          "p15",
+          "bypass_pressure"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "full",
+        "min": 21.45,
+        "max": 21.61,
+        "mean": 21.5958,
+        "p05": 21.57,
+        "p95": 21.61,
+        "corr_with_rul": -0.0964
+      },
+      {
+        "key": "sensor_12",
+        "label": "Fuel Flow Ratio (phi to Ps30)",
+        "short_name": "Fuel Flow (phi)",
+        "cmapss_description": "Ratio of fuel flow to Ps30 (phi)",
+        "unit": "pps/psi",
+        "why_it_matters": "Fuel metering ratio; shifts as specific fuel consumption worsens.",
+        "aliases": [
+          "sensor_12",
+          "phi",
+          "fuel_flow"
+        ],
+        "available": true,
+        "status": "AVAILABLE",
+        "substituted_for": null,
+        "substitution_reason": null,
+        "mode_role": "full",
+        "min": 517.77,
+        "max": 537.4,
+        "mean": 523.0509,
+        "p05": 519.9,
+        "p95": 530.71,
+        "corr_with_rul": -0.375
+      },
+      {
+        "key": "vibration",
+        "label": "Vibration",
+        "short_name": "Vibration",
+        "cmapss_description": "Not present in NASA C-MAPSS schema",
+        "unit": "mm/s",
+        "why_it_matters": "Direct accelerometer measurement of mechanical rotor imbalance, blade rub, and bearing wear.",
+        "aliases": [
+          "vibration"
+        ],
+        "available": false,
+        "status": "MISSING",
+        "note": "Not available in this dataset",
+        "mode_role": "disabled"
+      },
+      {
+        "key": "oil_temperature",
+        "label": "Oil temperature",
+        "short_name": "Oil temperature",
+        "cmapss_description": "Not present in NASA C-MAPSS schema",
+        "unit": "\u00b0C",
+        "why_it_matters": "Indicates bearing friction heat rejection and lubrication thermal breakdown.",
+        "aliases": [
+          "oil_temperature"
+        ],
+        "available": false,
+        "status": "MISSING",
+        "note": "Not available in this dataset",
+        "mode_role": "disabled"
+      },
+      {
+        "key": "oil_pressure",
+        "label": "Oil pressure",
+        "short_name": "Oil pressure",
+        "cmapss_description": "Not present in NASA C-MAPSS schema",
+        "unit": "psi",
+        "why_it_matters": "Monitors lubrication pump output, filter clogging, and main-bearing oil seal integrity.",
+        "aliases": [
+          "oil_pressure"
+        ],
+        "available": false,
+        "status": "MISSING",
+        "note": "Not available in this dataset",
+        "mode_role": "disabled"
+      }
+    ]
+  },
+  "notes_demo_placeholder": {
+    "label": "Notes Demo Example (Placeholder Only \u2014 Non-C-MAPSS Units)",
+    "description": "Illustrative example from user notes (Cycles 1250, EGT 680, N1 91, N2 84, Vibration 4.8). Real model predictions require dataset-scale thermodynamic units (\u00b0R, rpm, psia).",
+    "values": {
+      "cycles": 1250,
+      "egt": 680,
+      "n1": 91,
+      "n2": 84,
+      "vibration": 4.8
+    },
+    "note": "Demo placeholder only; its illustrative 320-cycle note is never emitted as a real model prediction."
+  }
+}

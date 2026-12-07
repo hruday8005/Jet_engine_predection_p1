@@ -1,0 +1,201 @@
+{
+  "temperature": {
+    "name": "Temperature sensor",
+    "purpose": "Engine temperature, detects overheating",
+    "available": true,
+    "unit": "\u00b0R / K",
+    "matched_columns": [
+      {
+        "column": "sensor_1",
+        "description": "Total temperature at fan inlet (T2)",
+        "match_type": "documented_cmapss_standard"
+      },
+      {
+        "column": "sensor_2",
+        "description": "Total temperature at LPC outlet (T24)",
+        "match_type": "documented_cmapss_standard"
+      },
+      {
+        "column": "sensor_3",
+        "description": "Total temperature at HPC outlet (T30)",
+        "match_type": "documented_cmapss_standard"
+      },
+      {
+        "column": "sensor_16",
+        "description": "Burner fuel-air ratio (farB)",
+        "match_type": "keyword_match (burner)"
+      },
+      {
+        "column": "sensor_17",
+        "description": "Bleed Enthalpy (htBleed)",
+        "match_type": "documented_cmapss_standard"
+      }
+    ],
+    "status": "Available in this dataset"
+  },
+  "pressure": {
+    "name": "Pressure sensor",
+    "purpose": "Internal pressure, detects pressure abnormalities",
+    "available": true,
+    "unit": "psia / bar",
+    "matched_columns": [
+      {
+        "column": "sensor_5",
+        "description": "Pressure at fan inlet (P2)",
+        "match_type": "documented_cmapss_standard"
+      },
+      {
+        "column": "sensor_6",
+        "description": "Total pressure in bypass duct (P15)",
+        "match_type": "documented_cmapss_standard"
+      },
+      {
+        "column": "sensor_7",
+        "description": "Total pressure at HPC outlet (P30)",
+        "match_type": "documented_cmapss_standard"
+      },
+      {
+        "column": "sensor_10",
+        "description": "Engine pressure ratio (P50/P2)",
+        "match_type": "documented_cmapss_standard"
+      },
+      {
+        "column": "sensor_11",
+        "description": "Static pressure at HPC outlet (Ps30)",
+        "match_type": "documented_cmapss_standard"
+      },
+      {
+        "column": "sensor_12",
+        "description": "Ratio of fuel flow to Ps30 (phi)",
+        "match_type": "keyword_match (ps30)"
+      },
+      {
+        "column": "sensor_15",
+        "description": "Bypass Ratio (BPR)",
+        "match_type": "documented_cmapss_standard"
+      }
+    ],
+    "status": "Available in this dataset"
+  },
+  "vibration": {
+    "name": "Vibration sensor",
+    "purpose": "Vibration monitoring, detects mechanical damage and imbalance",
+    "available": false,
+    "unit": "mm/s / g",
+    "matched_columns": [],
+    "status": "Not available in this dataset"
+  },
+  "rpm": {
+    "name": "RPM sensor",
+    "purpose": "Rotational speed, identifies abnormal spool operation and surging",
+    "available": true,
+    "unit": "rpm",
+    "matched_columns": [
+      {
+        "column": "sensor_8",
+        "description": "Physical fan speed (Nf)",
+        "match_type": "documented_cmapss_standard"
+      },
+      {
+        "column": "sensor_9",
+        "description": "Physical core speed (Nc)",
+        "match_type": "documented_cmapss_standard"
+      },
+      {
+        "column": "sensor_13",
+        "description": "Corrected fan speed (NRf)",
+        "match_type": "documented_cmapss_standard"
+      },
+      {
+        "column": "sensor_14",
+        "description": "Corrected core speed (NRc)",
+        "match_type": "documented_cmapss_standard"
+      },
+      {
+        "column": "sensor_18",
+        "description": "Demanded fan speed (Nf_dmd)",
+        "match_type": "documented_cmapss_standard"
+      },
+      {
+        "column": "sensor_19",
+        "description": "Demanded corrected fan speed (PCNfR_dmd)",
+        "match_type": "documented_cmapss_standard"
+      }
+    ],
+    "status": "Available in this dataset"
+  },
+  "fuel_flow": {
+    "name": "Fuel flow sensor",
+    "purpose": "Fuel flow & metering, detects combustor and fuel performance changes",
+    "available": true,
+    "unit": "pps/psi / lbm/s",
+    "matched_columns": [
+      {
+        "column": "setting_2",
+        "description": "Mach Operational Setting 2",
+        "match_type": "keyword_match (ratio)"
+      },
+      {
+        "column": "sensor_10",
+        "description": "Engine pressure ratio (P50/P2)",
+        "match_type": "keyword_match (ratio)"
+      },
+      {
+        "column": "sensor_12",
+        "description": "Ratio of fuel flow to Ps30 (phi)",
+        "match_type": "documented_cmapss_standard"
+      },
+      {
+        "column": "sensor_15",
+        "description": "Bypass Ratio (BPR)",
+        "match_type": "keyword_match (ratio)"
+      },
+      {
+        "column": "sensor_16",
+        "description": "Burner fuel-air ratio (farB)",
+        "match_type": "documented_cmapss_standard"
+      },
+      {
+        "column": "sensor_20",
+        "description": "HPT coolant bleed (W31)",
+        "match_type": "documented_cmapss_standard"
+      },
+      {
+        "column": "sensor_21",
+        "description": "LPT coolant bleed (W32)",
+        "match_type": "documented_cmapss_standard"
+      }
+    ],
+    "status": "Available in this dataset"
+  },
+  "oil_temperature": {
+    "name": "Oil temperature",
+    "purpose": "Lubrication temperature, detects bearing friction & lubrication problems",
+    "available": false,
+    "unit": "\u00b0C / \u00b0F",
+    "matched_columns": [],
+    "status": "Not available in this dataset"
+  },
+  "oil_pressure": {
+    "name": "Oil pressure",
+    "purpose": "Lubrication pressure, identifies oil-system leaks & pump failures",
+    "available": false,
+    "unit": "psi / bar",
+    "matched_columns": [],
+    "status": "Not available in this dataset"
+  },
+  "exhaust_temperature": {
+    "name": "Exhaust temperature",
+    "purpose": "Exhaust gas temperature (EGT / T50), detects severe thermal degradation",
+    "available": true,
+    "unit": "\u00b0R / K",
+    "matched_columns": [
+      {
+        "column": "sensor_4",
+        "description": "Total temperature at LPT outlet (T50) - Exhaust Gas Temp",
+        "match_type": "documented_cmapss_standard"
+      }
+    ],
+    "status": "Available in this dataset"
+  }
+}
