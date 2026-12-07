@@ -1,0 +1,187 @@
+{
+  "dataset_name": "NASA C-MAPSS Turbofan Engine Degradation (FD003)",
+  "total_columns": 26,
+  "dynamic_sensors_count": 14,
+  "dropped_constant_columns": [
+    "setting_2",
+    "setting_3",
+    "sensor_1",
+    "sensor_5",
+    "sensor_16",
+    "sensor_18",
+    "sensor_19"
+  ],
+  "target_sensors": {
+    "temperature": {
+      "display_name": "Temperature Sensor (Engine Temp)",
+      "status": "AVAILABLE",
+      "detection_target": "Overheating",
+      "matched_columns": [
+        "sensor_2",
+        "sensor_3"
+      ],
+      "column_descriptions": {
+        "sensor_2": "T24 - Total temperature at LPC outlet [\u00b0R]",
+        "sensor_3": "T30 - Total temperature at HPC outlet [\u00b0R]"
+      },
+      "subsystem": "Compressor & Hot Section",
+      "3d_hotspot": {
+        "x": -0.8,
+        "y": 0.45,
+        "z": 0.45,
+        "component": "Compressor Stage"
+      }
+    },
+    "exhaust_gas_temperature": {
+      "display_name": "Exhaust Gas Temperature (EGT)",
+      "status": "AVAILABLE",
+      "detection_target": "Thermal Degradation",
+      "matched_columns": [
+        "sensor_4"
+      ],
+      "column_descriptions": {
+        "sensor_4": "T50 - Total temperature at LPT outlet [\u00b0R] (Turbine Exhaust)"
+      },
+      "subsystem": "Low-Pressure Turbine & Exhaust",
+      "3d_hotspot": {
+        "x": 1.6,
+        "y": 0.35,
+        "z": 0.35,
+        "component": "Turbine Exhaust Section"
+      }
+    },
+    "pressure": {
+      "display_name": "Pressure Sensor (Internal Pressure)",
+      "status": "AVAILABLE",
+      "detection_target": "Pressure Abnormalities",
+      "matched_columns": [
+        "sensor_6",
+        "sensor_7",
+        "sensor_10",
+        "sensor_11"
+      ],
+      "column_descriptions": {
+        "sensor_6": "P15 - Total pressure in bypass duct [psia]",
+        "sensor_7": "P30 - Total pressure at HPC outlet [psia]",
+        "sensor_10": "epr - Engine pressure ratio (P50/P2)",
+        "sensor_11": "Ps30 - Static pressure at HPC outlet [psia]"
+      },
+      "subsystem": "High-Pressure Compressor & Bypass",
+      "3d_hotspot": {
+        "x": -0.2,
+        "y": 0.5,
+        "z": -0.4,
+        "component": "HPC Casework"
+      }
+    },
+    "rpm": {
+      "display_name": "RPM Sensor (Rotational Speed)",
+      "status": "AVAILABLE",
+      "detection_target": "Abnormal Operation",
+      "matched_columns": [
+        "sensor_8",
+        "sensor_9",
+        "sensor_13",
+        "sensor_14"
+      ],
+      "column_descriptions": {
+        "sensor_8": "Nf - Physical fan speed [rpm]",
+        "sensor_9": "Nc - Physical core spool speed [rpm]",
+        "sensor_13": "NRf - Corrected fan speed [rpm]",
+        "sensor_14": "NRc - Corrected core speed [rpm]"
+      },
+      "subsystem": "Dual Spool Drive Shafts",
+      "3d_hotspot": {
+        "x": 0.2,
+        "y": 0.1,
+        "z": 0.0,
+        "component": "Main Central Shaft"
+      }
+    },
+    "fuel_flow": {
+      "display_name": "Fuel Flow Sensor",
+      "status": "AVAILABLE",
+      "detection_target": "Performance Changes",
+      "matched_columns": [
+        "sensor_12"
+      ],
+      "column_descriptions": {
+        "sensor_12": "phi - Ratio of fuel flow to Ps30 [pps/psi]"
+      },
+      "subsystem": "Combustion Chamber & Fuel Metering",
+      "3d_hotspot": {
+        "x": 0.6,
+        "y": 0.48,
+        "z": 0.3,
+        "component": "Combustion Chamber Ring"
+      }
+    },
+    "vibration": {
+      "display_name": "Vibration Sensor",
+      "status": "MISSING",
+      "detection_target": "Mechanical Damage",
+      "matched_columns": [],
+      "column_descriptions": {},
+      "subsystem": "Bearings & Shaft Unbalance Probes",
+      "note": "Not available in this dataset. NASA C-MAPSS simulates thermodynamic/aerodynamic cycles without physical accelerometer telemetry.",
+      "3d_hotspot": {
+        "x": -1.4,
+        "y": 0.2,
+        "z": 0.3,
+        "component": "Front Bearing Support"
+      }
+    },
+    "oil_temperature": {
+      "display_name": "Oil Temperature Sensor",
+      "status": "MISSING",
+      "detection_target": "Lubrication Problems",
+      "matched_columns": [],
+      "column_descriptions": {},
+      "subsystem": "Lubrication & Scavenge Lines",
+      "note": "Not available in this dataset. Lube oil thermal dissipation is not explicitly simulated in C-MAPSS FD003.",
+      "3d_hotspot": {
+        "x": -0.1,
+        "y": -0.5,
+        "z": 0.2,
+        "component": "Oil Sump & Scavenge Pump"
+      }
+    },
+    "oil_pressure": {
+      "display_name": "Oil Pressure Sensor",
+      "status": "MISSING",
+      "detection_target": "Oil-System Problems",
+      "matched_columns": [],
+      "column_descriptions": {},
+      "subsystem": "Oil Supply Pump & Filter Assembly",
+      "note": "Not available in this dataset. Hydraulic lube pressure is not tracked in C-MAPSS FD003.",
+      "3d_hotspot": {
+        "x": -0.1,
+        "y": -0.5,
+        "z": -0.2,
+        "component": "Oil Pump Assembly"
+      }
+    }
+  },
+  "auxiliary_available_sensors": {
+    "sensor_15": {
+      "name": "BPR",
+      "desc": "Bypass Ratio",
+      "subsystem": "Bypass Duct"
+    },
+    "sensor_17": {
+      "name": "htBleed",
+      "desc": "Bleed Enthalpy",
+      "subsystem": "Bleed Valves"
+    },
+    "sensor_20": {
+      "name": "W31",
+      "desc": "HPT Coolant Bleed",
+      "subsystem": "High-Pressure Turbine Cooling"
+    },
+    "sensor_21": {
+      "name": "W32",
+      "desc": "LPT Coolant Bleed",
+      "subsystem": "Low-Pressure Turbine Cooling"
+    }
+  }
+}

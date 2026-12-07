@@ -1,0 +1,120 @@
+{
+  "best_model": "HistGradientBoosting",
+  "rul_cap": 110,
+  "dataset_info": {
+    "source": "NASA C-MAPSS FD003 Turbofan Engine Run-to-Failure",
+    "total_rows": 24720,
+    "engines": 100,
+    "train_engines": 70,
+    "val_engines": 15,
+    "test_engines": 15,
+    "features_count": 60,
+    "is_synthetic": false
+  },
+  "comparison": {
+    "Linear Regression (Ridge)": {
+      "train_rmse": 12.174,
+      "val_rmse": 14.398,
+      "val_mae": 10.512,
+      "val_r2": 0.8411,
+      "val_nasa": 14370.3,
+      "test_rmse": 12.378,
+      "test_mae": 8.635,
+      "test_r2": 0.8781,
+      "test_nasa": 9054.8
+    },
+    "Random Forest": {
+      "train_rmse": 4.812,
+      "val_rmse": 14.75,
+      "val_mae": 9.616,
+      "val_r2": 0.8333,
+      "val_nasa": 21976.6,
+      "test_rmse": 12.406,
+      "test_mae": 8.207,
+      "test_r2": 0.8776,
+      "test_nasa": 10581.8
+    },
+    "Extra Trees": {
+      "train_rmse": 4.306,
+      "val_rmse": 15.367,
+      "val_mae": 10.069,
+      "val_r2": 0.819,
+      "val_nasa": 25343.4,
+      "test_rmse": 12.893,
+      "test_mae": 8.753,
+      "test_r2": 0.8678,
+      "test_nasa": 10909.0
+    },
+    "Gradient Boosting": {
+      "train_rmse": 7.263,
+      "val_rmse": 14.271,
+      "val_mae": 9.185,
+      "val_r2": 0.8439,
+      "val_nasa": 20595.3,
+      "test_rmse": 11.72,
+      "test_mae": 7.193,
+      "test_r2": 0.8907,
+      "test_nasa": 10467.7
+    },
+    "HistGradientBoosting": {
+      "train_rmse": 6.639,
+      "val_rmse": 14.21,
+      "val_mae": 9.198,
+      "val_r2": 0.8452,
+      "val_nasa": 19852.7,
+      "test_rmse": 11.571,
+      "test_mae": 7.109,
+      "test_r2": 0.8935,
+      "test_nasa": 9909.9
+    },
+    "Deep Neural Network (MLP)": {
+      "train_rmse": 3.864,
+      "val_rmse": 13.304,
+      "val_mae": 8.542,
+      "val_r2": 0.8643,
+      "val_nasa": 14390.4,
+      "test_rmse": 12.402,
+      "test_mae": 7.457,
+      "test_r2": 0.8777,
+      "test_nasa": 15368.0
+    },
+    "Optimal Weighted Ensemble": {
+      "train_rmse": 4.251,
+      "val_rmse": 12.661,
+      "val_mae": 8.272,
+      "val_r2": 0.8771,
+      "val_nasa": 13185.0,
+      "test_rmse": 11.6,
+      "test_mae": 7.059,
+      "test_r2": 0.893,
+      "test_nasa": 11395.5
+    }
+  },
+  "life_stage_metrics": {
+    "Late Life (< 30 cycles, EOL)": {
+      "count": 450,
+      "rmse": 7.884,
+      "mae": 6.082
+    },
+    "Mid Life (30 - 100 cycles)": {
+      "count": 1065,
+      "rmse": 19.095,
+      "mae": 15.658
+    },
+    "Early Life (> 100 cycles, Plateau)": {
+      "count": 1895,
+      "rmse": 4.609,
+      "mae": 2.549
+    }
+  },
+  "uncertainty": {
+    "avg_90_interval_width": 7.1,
+    "confidence_level": "90%"
+  },
+  "leakage_audit": {
+    "train_rmse": 6.639,
+    "test_rmse": 11.571,
+    "gap": 4.932,
+    "leakage_detected": false
+  }
+}

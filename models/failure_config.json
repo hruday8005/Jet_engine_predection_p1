@@ -1,0 +1,139 @@
+{
+  "champion_model": "Logistic Regression (Balanced)",
+  "failure_window": 30,
+  "warning_window": 60,
+  "selected_features": [
+    "sensor_11_diff_baseline",
+    "sensor_11_ewma_03",
+    "sensor_11_roll_mean_5",
+    "sensor_11_roll_mean_10",
+    "sensor_4_diff_baseline",
+    "sensor_11_roll_max_5",
+    "sensor_4_ewma_03",
+    "sensor_11_roll_max_10",
+    "sensor_4_roll_mean_5",
+    "sensor_11_roll_min_5",
+    "sensor_4_roll_mean_10",
+    "sensor_11_roll_max_20",
+    "sensor_11_ewma_01",
+    "sensor_17_roll_mean_10",
+    "sensor_11_roll_min_10",
+    "sensor_11_roll_mean_20",
+    "sensor_17_ewma_03",
+    "sensor_3_roll_mean_10",
+    "sensor_4_roll_min_5",
+    "sensor_11",
+    "sensor_17_roll_mean_5",
+    "sensor_4_ewma_01",
+    "sensor_3_ewma_03",
+    "sensor_17_ewma_01",
+    "sensor_3_roll_mean_5",
+    "sensor_4_roll_mean_20",
+    "sensor_4_roll_min_10",
+    "sensor_17_roll_mean_20",
+    "sensor_4_roll_max_5",
+    "sensor_3_ewma_01",
+    "sensor_4_roll_max_10",
+    "sensor_3_roll_mean_20",
+    "sensor_4_roll_max_20",
+    "sensor_2_roll_mean_10",
+    "sensor_2_ewma_03",
+    "sensor_2_roll_mean_5",
+    "sensor_11_roll_min_20",
+    "sensor_4",
+    "sensor_2_ewma_01",
+    "sensor_17_roll_min_10",
+    "sensor_2_roll_mean_20",
+    "sensor_17_roll_max_10",
+    "sensor_17_roll_min_5",
+    "sensor_17_roll_max_5",
+    "sensor_4_roll_min_20",
+    "sensor_17_roll_max_20",
+    "sensor_3_roll_min_5",
+    "sensor_8_roll_max_20",
+    "sensor_3_roll_min_10",
+    "sensor_3_roll_max_10"
+  ],
+  "base_features": [
+    "setting_1",
+    "sensor_2",
+    "sensor_3",
+    "sensor_4",
+    "sensor_6",
+    "sensor_7",
+    "sensor_8",
+    "sensor_9",
+    "sensor_10",
+    "sensor_11",
+    "sensor_12",
+    "sensor_13",
+    "sensor_14",
+    "sensor_15",
+    "sensor_17",
+    "sensor_20",
+    "sensor_21"
+  ],
+  "sensor_diagnostic_map": {
+    "sensor_4": {
+      "sensor_group": "Exhaust temperature",
+      "description": "Total temperature at LPT outlet (T50 / Exhaust Gas Temp)",
+      "message": "Elevated exhaust gas temperature: Likely thermal fatigue or turbine blade degradation"
+    },
+    "sensor_11": {
+      "sensor_group": "Pressure sensor",
+      "description": "Static pressure at HPC outlet (Ps30)",
+      "message": "Abnormal compressor static pressure: Likely high-pressure compressor airflow loss or stall margin reduction"
+    },
+    "sensor_2": {
+      "sensor_group": "Temperature sensor",
+      "description": "Total temperature at LPC outlet (T24)",
+      "message": "Low-pressure compressor thermal elevation: Likely compressor core flow restriction"
+    },
+    "sensor_3": {
+      "sensor_group": "Temperature sensor",
+      "description": "Total temperature at HPC outlet (T30)",
+      "message": "High-pressure compressor discharge overheating: Likely combustor inlet heat buildup"
+    },
+    "sensor_9": {
+      "sensor_group": "RPM sensor",
+      "description": "Physical core spool speed (Nc)",
+      "message": "High core spool speed drift: Core shaft compensating for compressor aerodynamic loss"
+    },
+    "sensor_14": {
+      "sensor_group": "RPM sensor",
+      "description": "Corrected core spool speed (NRc)",
+      "message": "Corrected core speed abnormality: Thermodynamic desynchronization in high-pressure spool"
+    },
+    "sensor_12": {
+      "sensor_group": "Fuel flow sensor",
+      "description": "Fuel flow ratio to Ps30 (phi)",
+      "message": "Fuel metering shift: Specific fuel consumption degradation due to reduced thermal efficiency"
+    },
+    "sensor_7": {
+      "sensor_group": "Pressure sensor",
+      "description": "Total pressure at HPC outlet (P30)",
+      "message": "HPC discharge pressure abnormality: Compression ratio drop across high-pressure stages"
+    },
+    "sensor_15": {
+      "sensor_group": "Pressure sensor",
+      "description": "Bypass ratio (BPR)",
+      "message": "Bypass aerodynamic flow shift: Fan-to-core airflow mismatch"
+    },
+    "sensor_8": {
+      "sensor_group": "RPM sensor",
+      "description": "Physical fan speed (Nf)",
+      "message": "Fan spool rotational speed drift: Low-pressure turbine torque transfer irregularity"
+    },
+    "sensor_17": {
+      "sensor_group": "Temperature sensor",
+      "description": "Bleed enthalpy (htBleed)",
+      "message": "Abnormal customer bleed enthalpy: Thermal bleed air energy loss"
+    },
+    "sensor_20": {
+      "sensor_group": "Fuel flow sensor",
+      "description": "HPT coolant bleed flow (W31)",
+      "message": "Cooling flow change: High-pressure turbine nozzle guide vane cooling variance"
+    }
+  },
+  "derived_labels_note": "Failure labels are derived from run-to-failure cycle margins (RUL <= 30 cycles), representing an operational condition-based overhaul window, rather than recorded unscheduled in-flight shutdown events."
+}

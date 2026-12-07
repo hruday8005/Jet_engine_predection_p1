@@ -1,0 +1,157 @@
+{
+  "champion_model": "Logistic Regression (Balanced)",
+  "failure_window_cycles": 30,
+  "warning_window_cycles": 60,
+  "derived_labels_note": "Failure labels are derived from run-to-failure operational cycles (RUL <= 30 cycles), indicating condition-based maintenance thresholds rather than recorded catastrophic events.",
+  "dataset_info": {
+    "source": "NASA C-MAPSS FD003 Turbofan Jet Engine Fleet",
+    "test_engines": 15,
+    "test_cycles": 3410,
+    "failure_cases_test": 465,
+    "normal_cases_test": 2945
+  },
+  "comparison": {
+    "Logistic Regression (Balanced)": {
+      "accuracy": 0.9613,
+      "precision": 0.8011,
+      "recall": 0.9527,
+      "f1": 0.8703,
+      "roc_auc": 0.9936,
+      "pr_auc": 0.9614,
+      "false_alarm_rate": 0.0374,
+      "avg_warning_cycles": 40.3,
+      "confusion_matrix": {
+        "tn": 2835,
+        "fp": 110,
+        "fn": 22,
+        "tp": 443
+      }
+    },
+    "Random Forest Classifier": {
+      "accuracy": 0.9713,
+      "precision": 0.8799,
+      "recall": 0.914,
+      "f1": 0.8966,
+      "roc_auc": 0.9948,
+      "pr_auc": 0.9698,
+      "false_alarm_rate": 0.0197,
+      "avg_warning_cycles": 33.1,
+      "confusion_matrix": {
+        "tn": 2887,
+        "fp": 58,
+        "fn": 40,
+        "tp": 425
+      }
+    },
+    "HistGradientBoosting": {
+      "accuracy": 0.9716,
+      "precision": 0.9107,
+      "recall": 0.8774,
+      "f1": 0.8938,
+      "roc_auc": 0.9951,
+      "pr_auc": 0.9715,
+      "false_alarm_rate": 0.0136,
+      "avg_warning_cycles": 32.9,
+      "confusion_matrix": {
+        "tn": 2905,
+        "fp": 40,
+        "fn": 57,
+        "tp": 408
+      }
+    },
+    "Deep Neural Network (MLP)": {
+      "accuracy": 0.9674,
+      "precision": 0.9023,
+      "recall": 0.8538,
+      "f1": 0.8773,
+      "roc_auc": 0.993,
+      "pr_auc": 0.9542,
+      "false_alarm_rate": 0.0146,
+      "avg_warning_cycles": 33.4,
+      "confusion_matrix": {
+        "tn": 2902,
+        "fp": 43,
+        "fn": 68,
+        "tp": 397
+      }
+    }
+  },
+  "champion_metrics": {
+    "accuracy": 0.9613,
+    "precision": 0.8011,
+    "recall": 0.9527,
+    "f1": 0.8703,
+    "roc_auc": 0.9936,
+    "pr_auc": 0.9614,
+    "false_alarm_rate": 0.0374,
+    "avg_warning_cycles": 40.3,
+    "confusion_matrix": {
+      "tn": 2835,
+      "fp": 110,
+      "fn": 22,
+      "tp": 443
+    }
+  },
+  "top_contributing_features": [
+    {
+      "feature": "sensor_17_roll_mean_10",
+      "importance": 0.1311
+    },
+    {
+      "feature": "sensor_11_roll_max_10",
+      "importance": 0.1034
+    },
+    {
+      "feature": "sensor_11_roll_mean_5",
+      "importance": 0.0895
+    },
+    {
+      "feature": "sensor_17_roll_mean_5",
+      "importance": 0.0757
+    },
+    {
+      "feature": "sensor_11_roll_max_20",
+      "importance": 0.0724
+    },
+    {
+      "feature": "sensor_17_ewma_03",
+      "importance": 0.0604
+    },
+    {
+      "feature": "sensor_17_roll_min_10",
+      "importance": 0.051
+    },
+    {
+      "feature": "sensor_11_ewma_03",
+      "importance": 0.0502
+    },
+    {
+      "feature": "sensor_11_roll_max_5",
+      "importance": 0.0379
+    },
+    {
+      "feature": "sensor_3_roll_mean_10",
+      "importance": 0.0316
+    },
+    {
+      "feature": "sensor_11_diff_baseline",
+      "importance": 0.0304
+    },
+    {
+      "feature": "sensor_17_ewma_01",
+      "importance": 0.0303
+    },
+    {
+      "feature": "sensor_11_roll_mean_10",
+      "importance": 0.0268
+    },
+    {
+      "feature": "sensor_11_roll_min_5",
+      "importance": 0.0266
+    },
+    {
+      "feature": "sensor_3_ewma_03",
+      "importance": 0.0252
+    }
+  ]
+}
